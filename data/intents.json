@@ -1,0 +1,10 @@
+{
+  "intents": [
+    {"tag": "greeting", "patterns": ["hello", "hi", "good morning", "hey there", "hello store"], "responses": ["Hello! How can I help with your shopping today?"]},
+    {"tag": "order_status", "patterns": ["where is my order", "track my package", "order tracking", "when will my order arrive", "check delivery status"], "responses": ["Please share your order number with a support agent to check its current status."]},
+    {"tag": "returns", "patterns": ["how do I return an item", "return policy", "can I get a refund", "return my purchase", "exchange an item"], "responses": ["Items can be returned within 30 days in unused condition. Please keep your order number and proof of purchase."]},
+    {"tag": "shipping", "patterns": ["shipping cost", "delivery charges", "how long is shipping", "do you ship internationally", "shipping options"], "responses": ["Standard shipping and delivery times are shown at checkout. Availability varies by delivery address."]},
+    {"tag": "store_hours", "patterns": ["what time do you open", "store hours", "when do you close", "are you open today", "opening hours"], "responses": ["Store hours can vary by location. Please check the store page or contact your local branch."]},
+    {"tag": "payment", "patterns": ["what payment methods", "can I pay by card", "do you accept upi", "payment options", "cash on delivery"], "responses": ["We accept the payment methods displayed at checkout. Availability can depend on your location."]}
+  ]
+}

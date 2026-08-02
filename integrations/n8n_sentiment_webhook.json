@@ -1,0 +1,43 @@
+{
+  "name": "Smart Retail - Escalate Negative Feedback",
+  "nodes": [
+    {
+      "parameters": {"path": "smart-retail-feedback", "httpMethod": "POST", "responseMode": "lastNode"},
+      "name": "Receive feedback",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [260, 300]
+    },
+    {
+      "parameters": {
+        "url": "={{$env.SMART_RETAIL_URL + '/analyze-sentiment'}}",
+        "sendHeaders": true,
+        "headerParameters": {"parameters": [{"name": "x-api-key", "value": "={{$env.SMART_RETAIL_API_KEY}}"}]},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"text\": \"{{$json.body.text}}\"}"
+      },
+      "name": "Classify sentiment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {"conditions": {"string": [{"value1": "={{$json.label}}", "operation": "equals", "value2": "negative"}]}},
+      "name": "Negative?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [730, 300]
+    },
+    {
+      "parameters": {"respondWith": "json", "responseBody": "={\"received\": true, \"sentiment\": \"{{$json.label}}\", \"escalate\": {{$json.label === 'negative'}}}"},
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [950, 300]
+    }
+  ],
+  "connections": {"Receive feedback": {"main": [[{"node": "Classify sentiment", "type": "main", "index": 0}]]}, "Classify sentiment": {"main": [[{"node": "Negative?", "type": "main", "index": 0}]]}, "Negative?": {"main": [[{"node": "Respond", "type": "main", "index": 0}], [{"node": "Respond", "type": "main", "index": 0}]]}},
+  "active": false,
+  "settings": {"executionOrder": "v1"}
+}

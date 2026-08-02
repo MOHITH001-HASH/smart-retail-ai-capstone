@@ -1,0 +1,10 @@
+{
+  "info": {"name": "Smart Retail AI API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable": [{"key": "baseUrl", "value": "http://127.0.0.1:8000"}, {"key": "apiKey", "value": "change-me-in-production"}],
+  "item": [
+    {"name": "Health", "request": {"method": "GET", "url": "{{baseUrl}}/health"}},
+    {"name": "Analyze sentiment", "request": {"method": "POST", "header": [{"key": "x-api-key", "value": "{{apiKey}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"text\": \"The item arrived quickly and I love it\"\n}"}, "url": "{{baseUrl}}/analyze-sentiment"}},
+    {"name": "Chatbot", "request": {"method": "POST", "header": [{"key": "x-api-key", "value": "{{apiKey}}"}, {"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"text\": \"How do I return my order?\"\n}"}, "url": "{{baseUrl}}/chatbot"}},
+    {"name": "Dashboard stats", "request": {"method": "GET", "header": [{"key": "x-api-key", "value": "{{apiKey}}"}], "url": "{{baseUrl}}/dashboard/stats"}}
+  ]
+}

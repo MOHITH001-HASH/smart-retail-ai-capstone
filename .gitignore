@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.py[cod]
+.env
+data/retail.db
+artifacts/*.keras
+artifacts/*.joblib
+artifacts/*.pkl
+artifacts/*.yml
+artifacts/model_manifest.json
